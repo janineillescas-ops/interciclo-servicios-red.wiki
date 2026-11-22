@@ -16,4 +16,4 @@
 - [03-SSH](https://github.com/janineillescas-ops/interciclo-servicios-red/wiki/03%E2%80%90SSH)
 ## Video demostrativo
 
-[Ver video](PEGA_AQUI_EL_ENLACE_DE_YOUTUBE)
+[[Ver video](PEGA_AQUI_EL_ENLACE_DE_YOUTUBE](https://youtu.be/nnKEHw6dQc0))
