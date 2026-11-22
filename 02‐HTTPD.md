@@ -17,7 +17,7 @@ Servidor web Apache (servicio `httpd`), accesible desde el cliente mediante el n
 Respaldo previo de la página de prueba antes de editarla:
 
 ```bash
-cp -a /usr/share/httpd/noindex/index.html /root/backups_interciclo/noindex_index.html.bak_$(date +%Y%m%d_%H%M%S)
+cp -a /usr/share/testpage/index.html /root/backups_interciclo/testpage_index.html.bak_$(date +%Y%m%d_%H%M%S)
 ```
 
 Habilitar y arrancar el servicio:
