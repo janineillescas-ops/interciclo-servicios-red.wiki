@@ -1,6 +1,8 @@
 
 
 
+
+
 ## 01 Arquitectura y Requisitos
 
 Esta página documenta la preparación del servidor antes de instalar los servicios: identificación del nodo, direccionamiento IP, conectividad a Internet y respaldos.
@@ -67,7 +69,9 @@ getenforce
 
 Resultado: Enforcing
 
-[CAPTURA: getenforce]
+<img width="396" height="50" alt="Captura de pantalla 2026-11-22 015707" src="https://github.com/user-attachments/assets/cbf75687-7c31-40b5-89f2-e96a6e659fc9" />
+
+
 
 ## 04 Pruebas de Aceptación y Troubleshooting
 
@@ -79,7 +83,9 @@ hostname
 ip a
 ```
 
-[CAPTURA: whoami, hostname e ip a]
+<img width="512" height="372" alt="Imagen1" src="https://github.com/user-attachments/assets/275f86c9-2ea0-442f-a1c3-3ee0ae0d3070" />
+
+<img width="602" height="261" alt="Imagen3" src="https://github.com/user-attachments/assets/c246ed84-98c5-456c-8e84-07fdbcfd0e07" />
 
 Conectividad a Internet con 10 paquetes:
 
@@ -87,7 +93,8 @@ Conectividad a Internet con 10 paquetes:
 ping -c 10 8.8.8.8
 ```
 
-[CAPTURA: ping con 0% packet loss]
+<img width="567" height="360" alt="Imagen4" src="https://github.com/user-attachments/assets/323725dc-8121-4974-ae1c-d5cd31b13e9d" />
+
 
 Respaldos realizados:
 
@@ -95,6 +102,10 @@ Respaldos realizados:
 ls -l /root/backups_interciclo/
 ```
 
-[CAPTURA: listado de respaldos]
+
+<img width="602" height="105" alt="Imagen5" src="https://github.com/user-attachments/assets/f7da6ce9-d7dc-4593-a671-346f865b64fe" />
+
 
 Incidente: al hacer el respaldo copié un comando de ejemplo con la ruta /ruta/archivo y cp respondió que el fichero no existía. En otro intento, un espacio de más en la ruta (system-connections /) hizo que cp interpretara dos orígenes y fallara. Solución: escribir la ruta real y sin espacios extra.
+
+<img width="602" height="229" alt="Imagen6" src="https://github.com/user-attachments/assets/cec4fe87-39bf-4005-90b9-91fa31b24530" />
