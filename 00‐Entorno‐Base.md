@@ -1,3 +1,4 @@
+
 ## 01 Arquitectura y Requisitos
 
 Esta página documenta la preparación del servidor antes de instalar los servicios: identificación del nodo, direccionamiento IP, conectividad a Internet y respaldos.
@@ -15,6 +16,8 @@ Esta página documenta la preparación del servidor antes de instalar los servic
 ## 02 Despliegue y Configuración
 
 Hostname:
+
+<img width="512" height="372" alt="Imagen1" src="https://github.com/user-attachments/assets/bb75a71c-39ab-4df9-8bdc-89cf6304ca46" />
 
 ```bash
 hostnamectl set-hostname srv-illescas
