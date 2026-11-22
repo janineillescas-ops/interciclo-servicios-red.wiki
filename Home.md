@@ -11,7 +11,7 @@
 ## Contenido
 
 - [00-Entorno-Base](https://github.com/janineillescas-ops/interciclo-servicios-red/wiki/00%E2%80%90Entorno%E2%80%90Base)
-- [01-DNS](https://github.com/janineillescas-ops/interciclo-servicios-red/wiki/01-DNS)
+- [01-DNS](https://github.com/janineillescas-ops/interciclo-servicios-red/wiki/01%E2%80%90DNS)
 - [02-HTTPD](https://github.com/janineillescas-ops/interciclo-servicios-red/wiki/02-HTTPD)
 - [03-SSH](https://github.com/janineillescas-ops/interciclo-servicios-red/wiki/03-SSH)
 ## Video demostrativo
