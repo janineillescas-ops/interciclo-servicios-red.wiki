@@ -10,10 +10,10 @@
 
 ## Contenido
 
-- [00-Entorno-Base](00-Entorno-Base)
-- [01-DNS](01-DNS)
-- [02-HTTPD](02-HTTPD)
-- [03-SSH](03-SSH)
+- [[00-Entorno-Base]]
+- [[01-DNS]]
+- [[02-HTTPD]]
+- [[03-SSH]]
 
 ## Video demostrativo
 
