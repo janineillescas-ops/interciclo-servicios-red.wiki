@@ -70,7 +70,6 @@ curl -I http://192.168.0.108
 
 La respuesta es HTTP/1.1 403 Forbidden con el encabezado Server: Apache/2.4.63 (CentOS Stream). Es el comportamiento normal de la página de prueba por defecto de CentOS cuando no existe un index.html propio.
 
-[CAPTURA: curl -I con la respuesta de Apache]
 
 Prueba desde el cliente (Windows 11), con el navegador y el dominio:
 
@@ -78,6 +77,11 @@ Prueba desde el cliente (Windows 11), con el navegador y el dominio:
 http://web.illescas.lab
 ```
 
-[CAPTURA: navegador mostrando la página con web.illescas.lab en la barra de direcciones]
+
+<img width="602" height="608" alt="Imagen18" src="https://github.com/user-attachments/assets/60a2cfec-935a-4b0c-8b52-90e766da1faa" />
+<img width="602" height="315" alt="Imagen19" src="https://github.com/user-attachments/assets/28b073bd-1bf6-45e7-9daa-f421866221b5" />
+
 
 Incidente: el navegador mostró DNS_PROBE_FINISHED_NXDOMAIN al abrir el dominio. Aunque el servicio web respondía bien con curl, Windows estaba consultando al router (192.168.0.1) y no al servidor DNS propio, y Chrome tenía activado el DNS seguro. Solución: configurar como DNS preferido 192.168.0.108 en el adaptador de red, ejecutar ipconfig /flushdns y desactivar "Usar DNS seguro" en el navegador. Tras esto la página cargó correctamente por dominio.
+
+<img width="602" height="205" alt="Imagen20" src="https://github.com/user-attachments/assets/3054bc02-04ff-4c55-a897-b9a32b7ed9f2" />
