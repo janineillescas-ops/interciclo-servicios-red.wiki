@@ -8,7 +8,7 @@ Servidor web Apache (servicio `httpd`), accesible desde el cliente mediante el n
 | IP del servidor | 192.168.0.108 |
 | Puerto | 80 (TCP) |
 | Paquete | httpd |
-| Página por defecto | /usr/share/httpd/noindex/index.html |
+| Página por defecto | /usr/share/testpage/index.html |
 | Configuración de la página de bienvenida | /etc/httpd/conf.d/welcome.conf |
 | Respaldo | /root/backups_interciclo/ |
 
