@@ -90,9 +90,6 @@ systemctl enable --now named
 systemctl status named
 ```
 
-[CAPTURA: respaldo de named.conf con ls -l /root/backups_interciclo/]
-
-[CAPTURA: named-checkconf y named-checkzone con resultado OK]
 
 ## 03 Aseguramiento Seguridad SELinux/Firewall
 
