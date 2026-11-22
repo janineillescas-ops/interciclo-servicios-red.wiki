@@ -1,0 +1,68 @@
+## 01 Arquitectura y Requisitos
+
+Esta página documenta la preparación del servidor antes de instalar los servicios: identificación del nodo, direccionamiento IP, conectividad a Internet y respaldos.
+
+| Elemento | Valor |
+|---|---|
+| Sistema operativo | CentOS Stream 10 |
+| Hostname | `srv-illescas` |
+| Usuario | `janine` |
+| Interfaz | `enp0s3` |
+| IP (estática) | `192.168.0.108/24` |
+| Puerta de enlace | `192.168.0.1` |
+| Directorio de respaldos | `/root/backups_interciclo/` |
+
+## 02 Despliegue y Configuración
+
+**Hostname:**
+```bash
+hostnamectl set-hostname srv-illescas
+```
+
+**Respaldo de la conexión de red (antes de modificarla):**
+```bash
+cp -a /etc/NetworkManager/system-connections/ /root/backups_interciclo/system-connections.bak_$(date +%Y%m%d_%H%M%S)
+```
+
+**IP estática:**
+```bash
+nmcli con mod "enp0s3" ipv4.method manual ipv4.addresses 192.168.0.108/24 ipv4.gateway 192.168.0.1 ipv4.dns "8.8.8.8"
+nmcli con up "enp0s3"
+```
+
+**Instalación de paquetes:**
+```bash
+dnf install -y bind bind-utils httpd openssh-server policycoreutils-python-utils
+```
+
+## 03 Aseguramiento Seguridad SELinux/Firewall
+
+Esta página solo prepara el entorno. Las reglas de firewalld y SELinux de cada servicio se documentan en las páginas 01-DNS, 02-HTTPD y 03-SSH.
+
+SELinux se mantuvo activo durante todo el proceso:
+```bash
+getenforce
+```
+Resultado: `Enforcing`
+
+[CAPTURA: getenforce]
+
+## 04 Pruebas de Aceptación y Troubleshooting
+
+**Identificación del nodo:**
+
+[CAPTURA: whoami, hostname e ip a]
+
+**Conectividad (10 paquetes a Internet):**
+```bash
+ping -c 10 8.8.8.8
+```
+[CAPTURA: ping con 0% packet loss]
+
+**Respaldos realizados:**
+```bash
+ls -l /root/backups_interciclo/
+```
+[CAPTURA: listado de respaldos]
+
+**Incidente:** al ejecutar por error un comando de respaldo con la ruta de ejemplo `/ruta/archivo`, `cp` respondió que el fichero no existía. En otro intento, un espacio de más en la ruta (`system-connections /`) hizo que `cp` interpretara dos orígenes y fallara. **Solución:** escribir la ruta real y sin espacios extra.
