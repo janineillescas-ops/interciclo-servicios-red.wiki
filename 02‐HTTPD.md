@@ -34,9 +34,11 @@ sed -i 's|HTTP Server Test Page|HTTP Server Test Page - Illescas|g' /usr/share/h
 restorecon -v /usr/share/httpd/noindex/index.html
 ```
 
-[CAPTURA: respaldo de la página con ls -l /root/backups_interciclo/]
+<img width="602" height="563" alt="Imagen14" src="https://github.com/user-attachments/assets/99fc80aa-8995-473d-a424-6e2627deda1f" />
 
-[CAPTURA: systemctl status httpd con active (running)]
+
+<img width="602" height="432" alt="Imagen15" src="https://github.com/user-attachments/assets/bb55b3b8-6a41-4fe7-8e0c-6be71d12f4e6" />
+
 
 ## 03 Aseguramiento Seguridad SELinux/Firewall
 
@@ -54,7 +56,8 @@ SELinux se mantuvo en modo Enforcing. Se restauró el contexto de la página edi
 getenforce
 ```
 
-[CAPTURA: firewall-cmd --list-all y getenforce]
+<img width="602" height="563" alt="Imagen17" src="https://github.com/user-attachments/assets/7f6df2c0-9f3b-40b6-a569-14869d02414d" />
+
 
 ## 04 Pruebas de Aceptación y Troubleshooting
 
