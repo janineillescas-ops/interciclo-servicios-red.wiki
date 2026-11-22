@@ -1,22 +1,80 @@
+## 01 Arquitectura y Requisitos
+
+Servidor web Apache (servicio `httpd`), accesible desde el cliente mediante el nombre de dominio `web.illescas.lab`, que resuelve el servidor DNS de la página 01-DNS.
+
+| Elemento | Valor |
+|---|---|
+| Hostname | srv-illescas |
+| IP del servidor | 192.168.0.108 |
+| Puerto | 80 (TCP) |
+| Paquete | httpd |
+| Página por defecto | /usr/share/httpd/noindex/index.html |
+| Configuración de la página de bienvenida | /etc/httpd/conf.d/welcome.conf |
+| Respaldo | /root/backups_interciclo/ |
+
 ## 02 Despliegue y Configuración
 
-**Hostname:**
+Respaldo previo de la página de prueba antes de editarla:
+
 ```bash
-hostnamectl set-hostname srv-illescas
+cp -a /usr/share/httpd/noindex/index.html /root/backups_interciclo/noindex_index.html.bak_$(date +%Y%m%d_%H%M%S)
 ```
 
-**Respaldo de la conexión de red (antes de modificarla):**
+Habilitar y arrancar el servicio:
+
 ```bash
-cp -a /etc/NetworkManager/system-connections/ /root/backups_interciclo/system-connections.bak_$(date +%Y%m%d_%H%M%S)
+systemctl enable --now httpd
+systemctl status httpd
 ```
 
-**IP estática:**
+Se mantuvo la página de prueba por defecto de Apache y solo se agregó el apellido en el encabezado, para identificar la autoría:
+
 ```bash
-nmcli con mod "enp0s3" ipv4.method manual ipv4.addresses 192.168.0.108/24 ipv4.gateway 192.168.0.1 ipv4.dns "8.8.8.8"
-nmcli con up "enp0s3"
+sed -i 's|HTTP Server Test Page|HTTP Server Test Page - Illescas|g' /usr/share/httpd/noindex/index.html
+restorecon -v /usr/share/httpd/noindex/index.html
 ```
 
-**Instalación de paquetes:**
+[CAPTURA: respaldo de la página con ls -l /root/backups_interciclo/]
+
+[CAPTURA: systemctl status httpd con active (running)]
+
+## 03 Aseguramiento Seguridad SELinux/Firewall
+
+Se habilitó únicamente el servicio http en firewalld:
+
 ```bash
-dnf install -y bind bind-utils httpd openssh-server policycoreutils-python-utils
+firewall-cmd --permanent --add-service=http
+firewall-cmd --reload
+firewall-cmd --list-all
 ```
+
+SELinux se mantuvo en modo Enforcing. Se restauró el contexto de la página editada con restorecon.
+
+```bash
+getenforce
+```
+
+[CAPTURA: firewall-cmd --list-all y getenforce]
+
+## 04 Pruebas de Aceptación y Troubleshooting
+
+Prueba desde el servidor:
+
+```bash
+curl -I http://localhost
+curl -I http://192.168.0.108
+```
+
+La respuesta es HTTP/1.1 403 Forbidden con el encabezado Server: Apache/2.4.63 (CentOS Stream). Es el comportamiento normal de la página de prueba por defecto de CentOS cuando no existe un index.html propio.
+
+[CAPTURA: curl -I con la respuesta de Apache]
+
+Prueba desde el cliente (Windows 11), con el navegador y el dominio:
+
+```
+http://web.illescas.lab
+```
+
+[CAPTURA: navegador mostrando la página con web.illescas.lab en la barra de direcciones]
+
+Incidente: el navegador mostró DNS_PROBE_FINISHED_NXDOMAIN al abrir el dominio. Aunque el servicio web respondía bien con curl, Windows estaba consultando al router (192.168.0.1) y no al servidor DNS propio, y Chrome tenía activado el DNS seguro. Solución: configurar como DNS preferido 192.168.0.108 en el adaptador de red, ejecutar ipconfig /flushdns y desactivar "Usar DNS seguro" en el navegador. Tras esto la página cargó correctamente por dominio.
