@@ -5,64 +5,86 @@ Esta página documenta la preparación del servidor antes de instalar los servic
 | Elemento | Valor |
 |---|---|
 | Sistema operativo | CentOS Stream 10 |
-| Hostname | `srv-illescas` |
-| Usuario | `janine` |
-| Interfaz | `enp0s3` |
-| IP (estática) | `192.168.0.108/24` |
-| Puerta de enlace | `192.168.0.1` |
-| Directorio de respaldos | `/root/backups_interciclo/` |
+| Hostname | srv-illescas |
+| Usuario | janine |
+| Interfaz | enp0s3 |
+| IP estática | 192.168.0.108/24 |
+| Puerta de enlace | 192.168.0.1 |
+| Directorio de respaldos | /root/backups_interciclo/ |
 
 ## 02 Despliegue y Configuración
 
-**Hostname:**
+Hostname:
+
 ```bash
 hostnamectl set-hostname srv-illescas
 ```
 
-**Respaldo de la conexión de red (antes de modificarla):**
+Creación del directorio de respaldos:
+
+```bash
+mkdir -p /root/backups_interciclo
+```
+
+Respaldo de la configuración de red, antes de modificarla:
+
 ```bash
 cp -a /etc/NetworkManager/system-connections/ /root/backups_interciclo/system-connections.bak_$(date +%Y%m%d_%H%M%S)
 ```
 
-**IP estática:**
+IP estática:
+
 ```bash
 nmcli con mod "enp0s3" ipv4.method manual ipv4.addresses 192.168.0.108/24 ipv4.gateway 192.168.0.1 ipv4.dns "8.8.8.8"
 nmcli con up "enp0s3"
 ```
 
-**Instalación de paquetes:**
+Instalación de paquetes:
+
 ```bash
 dnf install -y bind bind-utils httpd openssh-server policycoreutils-python-utils
 ```
 
 ## 03 Aseguramiento Seguridad SELinux/Firewall
 
-Esta página solo prepara el entorno. Las reglas de firewalld y SELinux de cada servicio se documentan en las páginas 01-DNS, 02-HTTPD y 03-SSH.
+Esta página prepara el entorno. Las reglas de firewalld y SELinux de cada servicio se documentan en las páginas 01-DNS, 02-HTTPD y 03-SSH.
 
 SELinux se mantuvo activo durante todo el proceso:
+
 ```bash
 getenforce
 ```
-Resultado: `Enforcing`
+
+Resultado: Enforcing
 
 [CAPTURA: getenforce]
 
 ## 04 Pruebas de Aceptación y Troubleshooting
 
-**Identificación del nodo:**
+Identificación del nodo:
+
+```bash
+whoami
+hostname
+ip a
+```
 
 [CAPTURA: whoami, hostname e ip a]
 
-**Conectividad (10 paquetes a Internet):**
+Conectividad a Internet con 10 paquetes:
+
 ```bash
 ping -c 10 8.8.8.8
 ```
+
 [CAPTURA: ping con 0% packet loss]
 
-**Respaldos realizados:**
+Respaldos realizados:
+
 ```bash
 ls -l /root/backups_interciclo/
 ```
+
 [CAPTURA: listado de respaldos]
 
-**Incidente:** al ejecutar por error un comando de respaldo con la ruta de ejemplo `/ruta/archivo`, `cp` respondió que el fichero no existía. En otro intento, un espacio de más en la ruta (`system-connections /`) hizo que `cp` interpretara dos orígenes y fallara. **Solución:** escribir la ruta real y sin espacios extra.
+Incidente: al hacer el respaldo copié un comando de ejemplo con la ruta /ruta/archivo y cp respondió que el fichero no existía. En otro intento, un espacio de más en la ruta (system-connections /) hizo que cp interpretara dos orígenes y fallara. Solución: escribir la ruta real y sin espacios extra.
