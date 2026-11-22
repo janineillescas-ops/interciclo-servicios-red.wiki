@@ -1,4 +1,6 @@
 
+
+
 ## 01 Arquitectura y Requisitos
 
 Esta página documenta la preparación del servidor antes de instalar los servicios: identificación del nodo, direccionamiento IP, conectividad a Internet y respaldos.
@@ -31,11 +33,16 @@ mkdir -p /root/backups_interciclo
 
 Respaldo de la configuración de red, antes de modificarla:
 
+<img width="602" height="137" alt="Imagen2" src="https://github.com/user-attachments/assets/8d67a0e5-aa63-4757-a905-d5307a9d974a" />
+
+
 ```bash
 cp -a /etc/NetworkManager/system-connections/ /root/backups_interciclo/system-connections.bak_$(date +%Y%m%d_%H%M%S)
 ```
 
 IP estática:
+
+<img width="602" height="261" alt="Imagen3" src="https://github.com/user-attachments/assets/cd38f8b4-8198-4f00-80ee-3d0ee94984b7" />
 
 ```bash
 nmcli con mod "enp0s3" ipv4.method manual ipv4.addresses 192.168.0.108/24 ipv4.gateway 192.168.0.1 ipv4.dns "8.8.8.8"
